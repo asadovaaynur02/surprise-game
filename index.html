@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Kiçik Oyun</title>
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:Arial;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#a18cd1,#fbc2eb);
+background-size:400% 400%;
+animation:gradient 10s ease infinite;
+color:white;
+text-align:center;
+overflow:hidden;
+transition:1s;
+}
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+button{
+padding:10px 18px;
+margin:6px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:15px;
+transition:.2s;
+}
+button:hover{transform:scale(1.1);}
+.puff{animation:puff .4s forwards;}
+@keyframes puff{to{transform:scale(2);opacity:0;}}
+.typing{
+font-size:28px;
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+<h1>F8-dən biraz ara vermək zamanı 😄</h1>
+<p>Hazırsan kiçik oyuna?</p>
+<button onclick="startGame()">Başla</button>
+</div>
+
+<div id="game" style="display:none;">
+<h2 id="question"></h2>
+<div id="answers"></div>
+<div id="extra"></div>
+</div>
+
+<script>
+
+let clickCount=0;
+let finalClicks=0;
+
+function startGame(){
+document.getElementById("intro").style.display="none";
+document.getElementById("game").style.display="block";
+q1();
+}
+
+/* 1 */
+function q1(){
+document.getElementById("question").innerText="Mənim adım nədi?";
+document.getElementById("answers").innerHTML=`
+<button id="aynur">Aynur</button>
+<button onclick="pamuk()">pamuk sheker</button>`;
+document.getElementById("aynur").addEventListener("mouseenter",()=>{
+let b=document.getElementById("aynur");
+b.style.position="absolute";
+b.style.left=Math.random()*(window.innerWidth-120)+"px";
+b.style.top=Math.random()*(window.innerHeight-120)+"px";
+});
+}
+
+function pamuk(){
+clickCount++;
+if(clickCount==1){
+document.getElementById("question").innerText="🤨 ƏMİNSƏN?";
+}else{
+document.getElementById("question").innerHTML="🎉 Düz tapdın!<br><br>Hazır ol davamı gəlir 😌";
+document.getElementById("answers").innerHTML="";
+setTimeout(q2,2000);
+}
+}
+
+/* 2 */
+function q2(){
+document.getElementById("question").innerText="Mən drama queen-əm yoxsa sən? 😈";
+document.getElementById("answers").innerHTML=`
+<button id="aynurBtn">Aynur</button>
+<button onclick="vefa()">Vəfa</button>`;
+document.getElementById("aynurBtn").addEventListener("mouseenter",()=>{
+let a=document.getElementById("answers");
+a.insertBefore(a.children[1],a.children[0]);
+});
+}
+
+function vefa(){
+document.getElementById("question").innerHTML="Ahahaha 😂<br><br>Yaxşı yaxşı əsəbləşmə😜";
+document.getElementById("answers").innerHTML="";
+setTimeout(q3,2000);
+}
+
+/* 3 */
+function q3(){
+document.getElementById("question").innerText="Biz səncə ömürlük dostuq?";
+document.getElementById("answers").innerHTML=`
+<button class="puffBtn">100%</button>
+<button class="puffBtn">1000%</button>
+<button onclick="finalFriend()">Onsuz da qaça bilməzsən 😏</button>`;
+document.querySelectorAll(".puffBtn").forEach(b=>{
+b.addEventListener("mouseenter",()=>{
+b.classList.add("puff");
+setTimeout(()=>b.remove(),300);
+});
+});
+}
+
+function finalFriend(){
+document.getElementById("question").innerHTML="💚 Təbii ki ömürlük!<br><br>Qaçmaq yoxdur artıq 😏";
+document.getElementById("answers").innerHTML="";
+setTimeout(q4,2000);
+}
+
+/* 4 */
+function q4(){
+document.getElementById("question").innerText="Aramızdakı sarı simli bağlar hər zaman qalacaqmı?";
+document.getElementById("answers").innerHTML=`
+<button onclick="typingAlways()">Həmişə qalacaq 💛</button>
+<button onclick="extra('Onda birlikdə güclü olaq 😊')">Zaman sınaya bilər</button>
+<button onclick="extra('Onda inan 💛')">İnanmaq istəyirəm</button>`;
+}
+
+function extra(t){
+document.getElementById("extra").innerText=t;
+}
+
+function typingAlways(){
+document.getElementById("answers").innerHTML="";
+let text="Mən Həmişə Var olacam 💙";
+let i=0;
+let target=document.getElementById("extra");
+target.innerHTML="";
+target.className="typing";
+function type(){
+if(i<text.length){
+target.innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,80);
+}else{
+setTimeout(q5,2000);
+}
+}
+type();
+}
+
+/* 5 */
+function q5(){
+document.getElementById("extra").innerHTML="";
+document.getElementById("question").innerText="İmtahanı...?";
+
+let buttons="";
+for(let i=0;i<15;i++){
+buttons+=`<button onclick="examResult()">Keçəcəksən!</button>`;
+}
+document.getElementById("answers").innerHTML=buttons;
+}
+
+function examResult(){
+document.getElementById("answers").innerHTML="";
+document.getElementById("question").innerText="Təbii ki keçəcəksən...";
+setTimeout(q6,2000);
+}
+
+/* 6 */
+function q6(){
+document.getElementById("question").innerText="Səncə bu oyunu mən niyə hazırladım?";
+document.getElementById("answers").innerHTML=
+`<button onclick="darix1()">Çünki çox darıxmışam sənin üçün</button>`;
+document.getElementById("extra").innerHTML="";
+}
+
+function darix1(){
+document.getElementById("answers").innerHTML=
+`<button onclick="darix2()">Çoooxx çoxx darıxmışam</button>`;
+}
+
+function darix2(){
+document.getElementById("question").innerText="";
+document.getElementById("answers").innerHTML="";
+document.getElementById("extra").innerText=
+"Səni çoxx istəyirəm mənim birdənəm💚💜";
+}
+
+</script>
+</body>
+</html>
